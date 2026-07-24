@@ -116,17 +116,15 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
     public function findModels(string $modelClass, string $criteria = '', array $bindings = []): array
     {
         $table = $this->getTableName($modelClass);
-        /** @var array<int|string, OODBBean> $beans */
+        /** @phpstan-ignore argument.type */
         $beans = R::find($table, $criteria, $bindings);
 
         $models = [];
         foreach ($beans as $bean) {
-            /** @var T $model */
-            $model = new $modelClass($bean);
-            $models[] = $model;
+            $models[] = new $modelClass($bean);
         }
 
-        return array_values($models);
+        return $models;
     }
 
     /**
@@ -139,17 +137,14 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
     public function findOneModel(string $modelClass, string $criteria = '', array $bindings = []): ?ModelInterface
     {
         $table = $this->getTableName($modelClass);
-        /** @var OODBBean|null $bean */
+        /** @phpstan-ignore argument.type */
         $bean = R::findOne($table, $criteria, $bindings);
 
         if (!$bean instanceof OODBBean) {
             return null;
         }
 
-        /** @var T $model */
-        $model = new $modelClass($bean);
-
-        return $model;
+        return new $modelClass($bean);
     }
 
     #[\Override]
