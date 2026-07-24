@@ -57,12 +57,12 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
     public function exec(string $sql, array $bindings = []): int
     {
         $start = microtime(true);
-        R::exec($sql, $bindings);
+        $affectedRows = R::exec($sql, $bindings);
         $duration = (microtime(true) - $start) * 1000.0;
 
         $this->checkSlowQuery('EXEC', $sql, $duration);
 
-        return 0;
+        return $affectedRows;
     }
 
     #[\Override]
