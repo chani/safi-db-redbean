@@ -66,6 +66,20 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
     }
 
     #[\Override]
+    public function transaction(callable $callback): mixed
+    {
+        R::begin();
+        try {
+            $result = $callback($this);
+            R::commit();
+            return $result;
+        } catch (\Throwable $e) {
+            R::rollback();
+            throw $e;
+        }
+    }
+
+    #[\Override]
     public function query(string $sql, array $bindings = []): array
     {
         $start = microtime(true);
