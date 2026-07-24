@@ -106,6 +106,52 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
         return new $modelClass($bean);
     }
 
+    /**
+     * @template T of ModelInterface
+     * @param class-string<T> $modelClass
+     * @param array<int|string, mixed> $bindings
+     * @return array<int, T>
+     */
+    #[\Override]
+    public function findModels(string $modelClass, string $criteria = '', array $bindings = []): array
+    {
+        $table = $this->getTableName($modelClass);
+        /** @var array<int|string, OODBBean> $beans */
+        $beans = R::find($table, $criteria, $bindings);
+
+        $models = [];
+        foreach ($beans as $bean) {
+            /** @var T $model */
+            $model = new $modelClass($bean);
+            $models[] = $model;
+        }
+
+        return array_values($models);
+    }
+
+    /**
+     * @template T of ModelInterface
+     * @param class-string<T> $modelClass
+     * @param array<int|string, mixed> $bindings
+     * @return T|null
+     */
+    #[\Override]
+    public function findOneModel(string $modelClass, string $criteria = '', array $bindings = []): ?ModelInterface
+    {
+        $table = $this->getTableName($modelClass);
+        /** @var OODBBean|null $bean */
+        $bean = R::findOne($table, $criteria, $bindings);
+
+        if (!$bean instanceof OODBBean) {
+            return null;
+        }
+
+        /** @var T $model */
+        $model = new $modelClass($bean);
+
+        return $model;
+    }
+
     #[\Override]
     public function storeModel(ModelInterface $model): int
     {
