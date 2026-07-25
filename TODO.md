@@ -1,5 +1,13 @@
-# Safi DB RedBean Driver - Road Map & Planned Improvements
+# safi-db-redbean — TODO
 
-- [ ] **Configurable Slow Query Threshold:** Allow configuring the `SlowQueryEvent` trigger threshold (currently hardcoded to 100ms).
-- [ ] **Freeze Mode Helper:** Add a command/helper to trigger RedBean `R::freeze(true)` for production deployments.
-- [ ] **Connection Lifecycle:** Expose health check and reconnection helpers for long-running CLI worker daemons.
+## Core Refactorings
+
+- [ ] Move `AbstractModel` from `safi-auth` into `safi-db-redbean`.
+- [ ] Add mass-assignment guard (`$fillable` / `$guarded`) to `AbstractModel`.
+- [ ] Add `HasAuditTrail` trait for logging model mutations (`insert`, `update`, `delete`) to `audit_logs` table.
+- [ ] Refactor `AbstractModel` and entities to PHP 8.5 Property Hooks.
+
+## Telemetry & Query Tracking
+
+- [ ] Implement `DatabaseStatProviderInterface`.
+- [ ] Implement development query collector (execution count and latency per request).
