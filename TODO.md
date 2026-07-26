@@ -11,3 +11,9 @@
 
 - [ ] Implement `DatabaseStatProviderInterface`.
 - [ ] Implement development query collector (execution count and latency per request).
+
+## APM & SQL Query Telemetry
+
+- [ ] Capture executed SQL queries with exact duration, trace, and bound parameters.
+- [ ] Implement automated `EXPLAIN` execution and logging for queries exceeding threshold limits (e.g., > 50ms).
+- [ ] Measure hydration memory usage delta before and after dispensing/loading RedBean models.
