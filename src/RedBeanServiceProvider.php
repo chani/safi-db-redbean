@@ -4,7 +4,7 @@
  * Safi Microframework - safi-db-redbean
  * @author Jean Bruenn
  * @copyright 2026 All Rights Reserved
- * @see https://github.com/chani/safi-db-redbean
+ * @see [https://github.com/chani/safi-db-redbean](https://github.com/chani/safi-db-redbean)
  */
 
 declare(strict_types=1);
@@ -33,10 +33,5 @@ final class RedBeanServiceProvider implements ServiceProviderInterface
     }
 
     #[\Override]
-    public function boot(ContainerInterface $container): void
-    {
-        /** @var DatabaseDriverInterface $driver */
-        $driver = $container->get(DatabaseDriverInterface::class);
-        $driver->connect($this->dsn, $this->mode);
-    }
+    public function boot(ContainerInterface $container): void {}
 }

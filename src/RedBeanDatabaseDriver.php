@@ -141,6 +141,14 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
         return $models;
     }
 
+    #[\Override]
+    public function countModels(string $modelClass, string $criteria = '', array $bindings = []): int
+    {
+        $table = $this->getTableName($modelClass);
+        /** @phpstan-ignore argument.type */
+        return (int) R::count($table, $criteria, $bindings);
+    }
+
     /**
      * @template T of ModelInterface
      * @param class-string<T> $modelClass
