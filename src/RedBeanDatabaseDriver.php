@@ -202,9 +202,37 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
 
     private function getTableName(string $modelClass): string
     {
-        $parts = explode('\\', $modelClass);
-        $shortName = end($parts);
+        $clean = trim($modelClass, '\\');
 
-        return strtolower($shortName);
+        // App Components: Components\Blog\Models\Post -> compblogpost
+        if (str_starts_with($clean, 'Components\\')) {
+            $parts = explode('\\', $clean);
+            $compRaw = $parts[1] ?? 'common';
+            $component = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $compRaw));
+            $endPart = end($parts);
+            $modelRaw = is_string($endPart) ? $endPart : '';
+            $model = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $modelRaw));
+
+            return "comp{$component}{$model}";
+        }
+
+        // Framework Extensions: Safi\Extensions\Auth\Models\User -> authuser
+        if (str_starts_with($clean, 'Safi\\Extensions\\')) {
+            $parts = explode('\\', $clean);
+            $extRaw = $parts[2] ?? 'core';
+            $extension = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $extRaw));
+            $endPart = end($parts);
+            $modelRaw = is_string($endPart) ? $endPart : '';
+            $model = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $modelRaw));
+
+            return "{$extension}{$model}";
+        }
+
+        // Fallback: Short class name alphanumeric lowercase
+        $parts = explode('\\', $clean);
+        $endPart = end($parts);
+        $modelRaw = is_string($endPart) ? $endPart : '';
+
+        return strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $modelRaw));
     }
 }
