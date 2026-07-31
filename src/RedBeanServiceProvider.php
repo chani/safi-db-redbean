@@ -4,7 +4,7 @@
  * Safi Microframework - safi-db-redbean
  * @author Jean Bruenn
  * @copyright 2026 All Rights Reserved
- * @see [https://github.com/chani/safi-db-redbean](https://github.com/chani/safi-db-redbean)
+ * @see https://github.com/chani/safi-db-redbean
  */
 
 declare(strict_types=1);
