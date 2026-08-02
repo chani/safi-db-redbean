@@ -1,12 +1,5 @@
 <?php
 
-/**
- * Safi Microframework - safi-db-redbean
- * @author Jean Bruenn
- * @copyright 2026 All Rights Reserved
- * @see https://github.com/chani/safi-db-redbean
- */
-
 declare(strict_types=1);
 
 namespace Safi\Extensions\DbRedBean;
@@ -79,6 +72,9 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
         }
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     #[\Override]
     public function query(string $sql, array $bindings = []): array
     {
@@ -123,14 +119,13 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
     /**
      * @template T of ModelInterface
      * @param class-string<T> $modelClass
-     * @param array<int|string, mixed> $bindings
      * @return array<int, T>
      */
     #[\Override]
     public function findModels(string $modelClass, string $criteria = '', array $bindings = []): array
     {
         $table = $this->getTableName($modelClass);
-        /** @phpstan-ignore argument.type */
+        /** @var literal-string $criteria */
         $beans = R::find($table, $criteria, $bindings);
 
         $models = [];
@@ -141,25 +136,27 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
         return $models;
     }
 
+    /**
+     * @param class-string<ModelInterface> $modelClass
+     */
     #[\Override]
     public function countModels(string $modelClass, string $criteria = '', array $bindings = []): int
     {
         $table = $this->getTableName($modelClass);
-        /** @phpstan-ignore argument.type */
+        /** @var literal-string $criteria */
         return (int) R::count($table, $criteria, $bindings);
     }
 
     /**
      * @template T of ModelInterface
      * @param class-string<T> $modelClass
-     * @param array<int|string, mixed> $bindings
      * @return T|null
      */
     #[\Override]
     public function findOneModel(string $modelClass, string $criteria = '', array $bindings = []): ?ModelInterface
     {
         $table = $this->getTableName($modelClass);
-        /** @phpstan-ignore argument.type */
+        /** @var literal-string $criteria */
         $bean = R::findOne($table, $criteria, $bindings);
 
         if (!$bean instanceof OODBBean) {
@@ -204,7 +201,6 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
     {
         $clean = trim($modelClass, '\\');
 
-        // App Components: Components\Blog\Models\Post -> compblogpost
         if (str_starts_with($clean, 'Components\\')) {
             $parts = explode('\\', $clean);
             $compRaw = $parts[1] ?? 'common';
@@ -216,7 +212,6 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
             return "comp{$component}{$model}";
         }
 
-        // Framework Extensions: Safi\Extensions\Auth\Models\User -> authuser
         if (str_starts_with($clean, 'Safi\\Extensions\\')) {
             $parts = explode('\\', $clean);
             $extRaw = $parts[2] ?? 'core';
@@ -228,7 +223,6 @@ final class RedBeanDatabaseDriver implements DatabaseDriverInterface
             return "{$extension}{$model}";
         }
 
-        // Fallback: Short class name alphanumeric lowercase
         $parts = explode('\\', $clean);
         $endPart = end($parts);
         $modelRaw = is_string($endPart) ? $endPart : '';
