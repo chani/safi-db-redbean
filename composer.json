@@ -15,7 +15,7 @@
     ],
     "require": {
         "php": "^8.5",
-        "chani/safi-core": "*",
+        "chani/safi-core": "^0.1.0",
         "gabordemooij/redbean": "^5.7"
     },
     "require-dev": {
